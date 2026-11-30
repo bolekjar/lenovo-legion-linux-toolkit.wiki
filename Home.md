@@ -32,4 +32,4 @@ and Legion Space (Windows only).
 
 - [Releases](https://github.com/bolekjar/lenovo-legion-linux-toolkit/releases)
 - [Issues](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues)
-- [ArchWiki article](https://wiki.archlinux.org/title/Lenovo_Legion_Linux_Toolkit)
+- [AUR package](https://aur.archlinux.org/packages/lenovo-legion-linux-toolkit-release)

@@ -13,4 +13,4 @@
 
 - [Releases](https://github.com/bolekjar/lenovo-legion-linux-toolkit/releases)
 - [Issues](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues)
-- [ArchWiki](https://wiki.archlinux.org/title/Lenovo_Legion_Linux_Toolkit)
+- [AUR](https://aur.archlinux.org/packages/lenovo-legion-linux-toolkit-release)
