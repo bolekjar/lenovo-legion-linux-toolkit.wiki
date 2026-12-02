@@ -16,7 +16,7 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | Tab | Content |
 |---|---|
 | CPU Control | SMT, threads on/off, governor; P- and E-cores separately on hybrid Intel CPUs |
-| CPU Freq Control | minimum and maximum frequency of every thread |
+| CPU Freq Control | minimum and maximum frequency of every thread, presets (Full range, Base frequency, Up to X GHz, Fixed X GHz) |
 | CPU Power | Intel / AMD P-State (mode, turbo / boost, energy preference), uncore frequency, TCC offset, CPU voltage offsets |
 | GPU | NVIDIA clock offsets, integrated GPU frequency, power management of the discrete GPU |
 | System | PCIe power saving (ASPM), when the BIOS allows it |
@@ -24,8 +24,10 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | Fan Curve | 10 points within the limits of the firmware, fan full speed |
 | Device | touchpad, Win key, Fn lock, camera, overdrive, battery, Instant Boot, Flip to Start, GPU mode |
 
-Changes of several values are applied by **Apply** in the bar at the bottom, switches at once. Power limits and the
-fan curve can be changed only in the **Custom** profile. Tabs with the Lenovo icon need the Lenovo kernel module.
+Changes of several values are applied by **Apply** in the bar at the bottom, switches at once. **↺** in the title of
+a group sets its values back to the defaults (applied by Apply too); the tool tips say the default of every value.
+Power limits and the fan curve can be changed only in the **Custom** profile. Tabs with the Lenovo icon need the
+Lenovo kernel module.
 
 ## Keyboard
 
@@ -38,7 +40,22 @@ brightness and the colors of the zones.
 ## Profiles
 
 Save the current configuration under a name and load it later. The daemon applies and stores the profiles, so they
-work without the GUI.
+work without the GUI. The cards show when a profile was saved and what it contains (power profile, fan curve, CPU
+voltage, …); **✎** and **✕** appear on hover.
+
+**Presets** set typical settings where the hardware offers them:
+
+| Preset | Settings |
+|---|---|
+| Battery Saver | Quiet, energy preference `power`, no turbo / boost, iGPU at its most efficient frequency, dGPU power down, PCIe ASPM `powersave` |
+| Quiet | Quiet, energy preference `balance_power`, turbo, dGPU power down |
+| Balanced | Balanced, energy preference `balance_performance`, turbo |
+| Performance | Performance, energy preference `performance`, turbo, uncore and iGPU at their maximum |
+| Gaming | as Performance and the GPU mode dGPU only (G-Sync), after a restart |
+| Defaults | Balanced and the defaults of all settings, all threads enabled |
+
+Power limits, the fan curve and the voltage offsets are not changed by the presets (except Defaults). A power mode
+which needs the charger is skipped on the battery. Save the result as your own profile to tune it.
 
 ## Settings
 
