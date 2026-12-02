@@ -18,11 +18,11 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | CPU Control | SMT, threads on/off, governor; P- and E-cores separately on hybrid Intel CPUs |
 | CPU Freq Control | minimum and maximum frequency of every thread, presets (Full range, Base frequency, Up to X GHz, Fixed X GHz) |
 | CPU Power | Intel / AMD P-State (mode, turbo / boost, energy preference), uncore frequency, TCC offset, CPU voltage offsets |
-| GPU | NVIDIA clock offsets, integrated GPU frequency, power management of the discrete GPU |
+| GPU | NVIDIA clock offsets, integrated GPU frequency (Intel, AMD), power management of the discrete GPU |
 | System | PCIe power saving (ASPM), when the BIOS allows it |
 | Power | CPU and GPU power and temperature limits of the profile |
 | Fan Curve | 10 points within the limits of the firmware, fan full speed |
-| Device | touchpad, Win key, Fn lock, camera, overdrive, battery, Instant Boot, Flip to Start, GPU mode |
+| Device | touchpad, Win key, Fn lock, camera, overdrive, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner) |
 
 Changes of several values are applied by **Apply** in the bar at the bottom, switches at once. **↺** in the title of
 a group sets its values back to the defaults (applied by Apply too); the tool tips say the default of every value.
