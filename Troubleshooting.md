@@ -38,6 +38,18 @@ queried, its values appear when it wakes up.
 The firmware sets the sustained limit (SPL / STAPM) from the long term limit or, while the CPU and the GPU are
 loaded, from the cross loading limit. Give both the same value.
 
+## The CPU frequency jumps on the battery
+
+Under load on the battery the firmware keeps its power limit (about 70 W on Legion Pro 7) by switching the frequency
+quickly between the lowest and the highest one, the HW monitor shows the drops (turbostat shows the average). The CPU
+is not throttled by the temperature. A maximum at the base frequency (CPU Freq Control, preset *Base frequency*) keeps
+it even, with less heat and noise.
+
+## Energy Performance Preference is grayed out
+
+The governor `performance` keeps the EPP at `performance`, the kernel refuses other values. Choose the governor
+`powersave` on the CPU Control page to set the EPP.
+
 ## PCIe power saving is grayed out
 
 The BIOS keeps the control of ASPM (ACPI FADT), the kernel does not allow to change the policy. Nothing to fix.

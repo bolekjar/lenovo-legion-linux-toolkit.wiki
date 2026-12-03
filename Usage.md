@@ -43,6 +43,12 @@ Save the current configuration under a name and load it later. The daemon applie
 work without the GUI. The cards show when a profile was saved and what it contains (power profile, fan curve, CPU
 voltage, …); **✎** and **✕** appear on hover.
 
+**Automatic Switching** loads a saved profile when the power source changes: on the charger, on the battery and when
+the battery is at or below a level (5 – 50 %). The daemon does it also without the GUI and when the notebook starts;
+a profile you load yourself stays until the next change, changing another rule loads nothing. The battery rules offer
+only profiles whose power mode works on the battery (Quiet, Balanced); Performance, Extreme and Custom need the
+charger. A deleted profile is removed from the rules. The cards show which rule loads a profile.
+
 **Presets** set typical settings where the hardware offers them:
 
 | Preset | Settings |
