@@ -33,6 +33,20 @@ Undervolting is locked in the BIOS ("undervolt protection", common on newer note
 The proprietary NVIDIA driver with NVML (`nvidia-utils`) is needed. A suspended GPU (hybrid mode, idle) is not
 queried, its values appear when it wakes up.
 
+## The GPU stays at a low power after the battery
+
+On the battery the firmware disables NVIDIA Dynamic Boost (`journalctl -u nvidia-powerd`: "Client (presumably SBIOS)
+has requested to disable Dynamic Boost DC controller") and `nvidia-powerd` does not enable it again on the charger.
+The daemon restarts `nvidia-powerd` 3 s after the charger is connected and after threads are switched on / off (the
+unit allows only 5 starts per boot, the daemon resets the counter; a disabled `nvidia-powerd` is not started).
+`nvidia-powerd` resets the maximal CPU frequency when it starts, the daemon sets its own maximum again.
+
+## E-cores are limited to their base frequency
+
+A kernel bug before commit `a636989f93b4` ("cpufreq: intel_pstate: Refresh cpuinfo.max_freq when a CPU goes online"):
+a thread switched off while turbo was enabled keeps the range without turbo when it comes back. The daemon switches
+turbo off and on when such a thread comes online.
+
 ## AMD: the long term power limit has no effect
 
 The firmware sets the sustained limit (SPL / STAPM) from the long term limit or, while the CPU and the GPU are

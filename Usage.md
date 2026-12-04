@@ -41,13 +41,26 @@ brightness and the colors of the zones.
 
 Save the current configuration under a name and load it later. The daemon applies and stores the profiles, so they
 work without the GUI. The cards show when a profile was saved and what it contains (power profile, fan curve, CPU
-voltage, …); **✎** and **✕** appear on hover.
+voltage, …), hover a part to see its saved values; **✎** and **✕** appear on hover.
+
+- **⚠ Not fully compatible** on a card: some settings can not be set now, the same as the load of the profile would
+  report – the hardware or the BIOS changed since the save (e.g. no NVIDIA GPU with the GPU Working Mode Integrated)
+  or the charger is needed (a Custom profile on the battery). The tool tip lists them and what to do; the rest of
+  the profile is applied. The check follows the power source.
+- **⚠ Partly applied** on the card of the profile loaded last: what could not be set at that moment.
+- The **active profile** is shown in the status bar: the profile loaded or saved last while its settings are still
+  set. A manual change which does not match it (or Fn+Q to another power mode) clears it.
 
 **Automatic Switching** loads a saved profile when the power source changes: on the charger, on the battery and when
 the battery is at or below a level (5 – 50 %). The daemon does it also without the GUI and when the notebook starts;
 a profile you load yourself stays until the next change, changing another rule loads nothing. The battery rules offer
 only profiles whose power mode works on the battery (Quiet, Balanced); Performance, Extreme and Custom need the
 charger. A deleted profile is removed from the rules. The cards show which rule loads a profile.
+
+**Applications** take precedence over the power source while they run: an application by its name (`*` allowed),
+any Steam game, any Wine / Proton application or any game with GameMode – the first matching rule of the list. When
+it exits (after 5 s) the power rule applies again, without it the state before the application. A profile which
+needs the charger is used only on the charger. A rule can be added from the running applications.
 
 **Presets** set typical settings where the hardware offers them:
 
