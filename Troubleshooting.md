@@ -74,9 +74,11 @@ A firmware bug (`0x87` instead of 87); only the reported value, the limit set in
 
 ## Reporting a bug
 
-Open an [issue](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues) with:
+Open an [issue](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues) and attach the archive of
+**About → Export Diagnostics…**: the logs of the application and of the daemon, the settings and the profiles, the
+state of all settings, dmesg, the journal, the kernel modules, the PCI devices and the CPU frequencies. The serial
+numbers, the UUID, the host name and the user name are replaced by `***`.
 
-- the text of the **Information** page (**Copy All**),
-- the log of the daemon with debug logging on (Settings → Daemon → Debug logging, then restart the daemon):
-  `/opt/LenovoLegion/log/LenovoLegion-Daemon.log`,
-- `sudo dmesg | grep -i legion`.
+- Turn on debug logging first for more details (Settings → Daemon → Debug logging, then restart the daemon).
+- For a new model or an older firmware check **Include firmware tables**: the ACPI tables (DSDT, SSDT, …) and the
+  WMI descriptions of the BIOS. The tables with the Windows license (MSDM, SLIC) are never included.

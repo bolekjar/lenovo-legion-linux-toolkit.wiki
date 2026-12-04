@@ -6,6 +6,7 @@
 - [[Usage]]
 - [[Power Assistant]]
 - [[Configuration]]
+- [[D-Bus]]
 - [[Troubleshooting]]
 - [[Architecture]]
 

@@ -78,8 +78,8 @@ which needs the charger is skipped on the battery. Save the result as your own p
 
 ## Settings
 
-Theme, tray, logging, the power assistant, the daemon (apply the settings on start, save them on exit) and **Reset to
-Defaults**.
+Theme, tray, desktop notifications (see [[D-Bus]]), logging, the power assistant, the daemon (apply the settings on
+start, save them on exit) and **Reset to Defaults**.
 
 ## Help
 

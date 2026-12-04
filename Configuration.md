@@ -25,6 +25,12 @@ In the application under **Settings → Daemon**:
 - debug and trace logging (log in `/opt/LenovoLegion/log`),
 - **Save Current Configuration** saves the hardware settings now.
 
+## Desktop notifications
+
+In the application under **Settings → Application → Desktop notifications**: the notification agent of your session
+shows a profile loaded by the automatic switching, a low wattage power adapter and a daemon which is not running, also
+when the application is not running. See [[D-Bus]].
+
 ## Files
 
 | Path | Content |
@@ -32,3 +38,6 @@ In the application under **Settings → Daemon**:
 | `/opt/LenovoLegion/data` | settings of the daemon and the GUI, profiles |
 | `/opt/LenovoLegion/log` | logs of the daemon and the GUI |
 | `/opt/LenovoLegion/modules` | daemon modules (`.so`) |
+| `/usr/share/dbus-1/system.d/io.github.bolekjar.LenovoLegion.conf` | policy of the D-Bus interface of the daemon |
+| `/etc/xdg/autostart/lenovo-legion-agent.desktop` | start of the notification agent at the login |
+| `~/.config/autostart/lenovo-legion-agent.desktop` | `Hidden=true`: the agent switched off for this user |
