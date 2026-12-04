@@ -26,7 +26,9 @@ dkms status
 ## Voltage offsets cannot be applied
 
 Undervolting is locked in the BIOS ("undervolt protection", common on newer notebooks). `dmesg` contains
-`legion-intel-msr: offset … was not applied`.
+`legion-intel-msr: offset … was not applied`. The driver then reports the plane as locked
+(`/sys/class/legion-intel-msr/legion-intel-msr-0/attributes/<plane>_offset/locked`, also when the BIOS sets the OC
+lock of the CPU): the sliders are grayed out and a profile with offsets shows them as not settable.
 
 ## NVIDIA GPU values are missing
 
