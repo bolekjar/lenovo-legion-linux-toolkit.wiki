@@ -90,8 +90,18 @@ A system check of the daemon, the kernel modules, NVML and the RGB keyboard with
 ## Command line
 
 ```bash
-/opt/LenovoLegion/lenovo-legion-cli --help
-/opt/LenovoLegion/lenovo-legion-cli --mode                     # current power profile
-sudo /opt/LenovoLegion/lenovo-legion-cli --smart-fan-set Quiet
-/opt/LenovoLegion/lenovo-legion-cli pwr-get --all              # CPU and GPU power limits
+/opt/LenovoLegion/lenovo-legion-cli status                      # power profile, active profile, power source
+/opt/LenovoLegion/lenovo-legion-cli power-profile set quiet     # quiet, balanced, performance, extreme, custom
+/opt/LenovoLegion/lenovo-legion-cli profile load Gaming         # profile list / active / load / save
+/opt/LenovoLegion/lenovo-legion-cli types                       # the data types (CPU_POWER, GPU_POWER, FAN_CURVE, …)
+/opt/LenovoLegion/lenovo-legion-cli get CPU_POWER               # all as JSON
+/opt/LenovoLegion/lenovo-legion-cli get CPU_POWER cpu_ltp_limit.current_value
+/opt/LenovoLegion/lenovo-legion-cli set CPU_POWER cpu_ltp_limit.current_value=80 cpu_stp_limit.current_value=100
+/opt/LenovoLegion/lenovo-legion-cli set CPU_INTEL_MSR cpu.offset=-50000   # CPU voltage offset in uV
+/opt/LenovoLegion/lenovo-legion-cli monitor                     # the events of the daemon, one line each
 ```
+
+The command line tool is a client of the D-Bus interface of the daemon: every value goes through the daemon (its
+checks, the active profile, the application shows the change). Reading is allowed to everybody, a change to root and
+the members of the group `legion` (no `sudo` needed for them). The fields are the ones of the `.proto` files
+(`LenovoLegion/LenovoLegion-PrepareBuild`), `get` shows them; `--help` of every command has examples.
