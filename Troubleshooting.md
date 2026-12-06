@@ -23,12 +23,21 @@ dkms status
 - Secure Boot: sign the DKMS modules or disable Secure Boot.
 - `ideapad_laptop` or `lenovo_wmi_*` loaded: the blacklist is missing, reboot after the installation.
 
-## Voltage offsets cannot be applied
+## Voltage offsets are not available
 
-Undervolting is locked in the BIOS ("undervolt protection", common on newer notebooks). `dmesg` contains
-`legion-intel-msr: offset … was not applied`. The driver then reports the plane as locked
-(`/sys/class/legion-intel-msr/legion-intel-msr-0/attributes/<plane>_offset/locked`, also when the BIOS sets the OC
-lock of the CPU): the sliders are grayed out and a profile with offsets shows them as not settable.
+The OC mailbox of Intel (MSR 0x150) is not an architectural interface, its commands are specific to the CPU model.
+The driver offers a voltage plane only when it was verified on the CPU model (an offset measurably changes the
+voltage) and the CPU allows it. The page shows why the offsets are not available:
+
+- *locked by the BIOS*: the CPU reports that it does not allow voltage offsets (its capabilities, or the OC lock),
+  e.g. Legion 5 15IAH7H,
+- *not verified on this CPU*: `options legion_intel_msr allow_unverified=1` in `/etc/modprobe.d/` offers the planes
+  at your own risk (a write the CPU ignores then grays the plane out).
+
+`dmesg | grep legion-intel-msr` shows the state of every plane, `status` and `capabilities` of
+`/sys/class/legion-intel-msr/legion-intel-msr-0/attributes/<plane>_offset/` too. To add a CPU model, run
+`tools/msr-undervolt-verify.py` and `tools/msr-undervolt-cache.py` of the repository on AC and open an issue with
+their output.
 
 ## NVIDIA GPU values are missing
 
