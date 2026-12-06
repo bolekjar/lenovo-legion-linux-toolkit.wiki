@@ -58,7 +58,14 @@ names of the `.proto` files in `LenovoLegion/LenovoLegion-PrepareBuild`).
 
 | Member | Signature | |
 |---|---|---|
-| `Notify(kind, title, text)` | signal `sss` | what the user should see: a profile loaded by the automatic switching, a low wattage power adapter; `kind` is `info` or `warning` |
+| `Event(category, kind, title, text)` | signal `ssss` | what the user should see; `kind` is `info` or `warning`, a new event of a category replaces the previous one |
+| `Notify(kind, title, text)` | signal `sss` | only a profile loaded by the automatic switching and a low wattage power adapter (older clients) |
+
+Categories of `Event`: the changes made by the keys or the firmware – `power-mode` (Fn+Q, the firmware), `keyboard`
+(Fn+Space, the backlight keys), `camera` (the camera switch), `fn-lock` (Fn+Esc), `key-lock` (touchpad, Windows key),
+`logo` (logo light), `charger` (power adapter connected / disconnected) – and `profile` (loaded by the automatic
+switching), `adapter` (low wattage power adapter). Changes made by a client (the GUI, D-Bus, a profile) are not
+announced.
 
 ## Examples
 
@@ -119,13 +126,16 @@ asyncio.run(main())
 `/etc/xdg/autostart/lenovo-legion-agent.desktop`, started at the login) and shows as notifications of the desktop,
 **also when the application is not running**:
 
+- the changes made by the keys or the firmware: power mode (Fn+Q), keyboard lighting, camera, Fn lock, touchpad /
+  Windows key, logo light, power adapter (off by default) – short notifications, not kept in the history,
 - a profile loaded by the automatic switching (a warning when some settings were not applied),
 - a low wattage power adapter,
 - **the daemon is not running** (stopped or failed); the notification stays until the daemon runs again, then
   "runs again" replaces it. A restart of the daemon is not reported.
 
 Switch it off in **Settings → Application → Desktop notifications** (per user: it writes the standard override
-`~/.config/autostart/lenovo-legion-agent.desktop` with `Hidden=true`). Its log is
+`~/.config/autostart/lenovo-legion-agent.desktop` with `Hidden=true`), the categories below the switch
+(`~/.config/LenovoLegion/notifications.conf`, read at every notification). Its log is
 `/opt/LenovoLegion/log/LenovoLegion-Agent.log`.
 
 ## Troubleshooting
