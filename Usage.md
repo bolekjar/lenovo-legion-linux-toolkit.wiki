@@ -8,7 +8,8 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 ![Home](https://raw.githubusercontent.com/bolekjar/lenovo-legion-linux-toolkit/main/docs/screenshots/home.png)
 
 - **HW monitoring** at the top: temperatures, frequencies, power, utilization and fans. The check box in the title of
-  the CPU / GPU group opens a details window.
+  the CPU / GPU group opens a details window. **Time window** 1 min (live), 10 or 30 min: the daemon keeps the history
+  of the charts, so they are full when the application opens.
 - **Power profiles** on the left (also Fn+Q), **Saved profiles** below them.
 - **Power assistant** bar under the tabs, see [[Power Assistant]].
 - Tabs:
@@ -78,8 +79,9 @@ which needs the charger is skipped on the battery. Save the result as your own p
 
 ## Settings
 
-Theme, tray, desktop notifications (see [[D-Bus]]), logging, the power assistant, the daemon (apply the settings on
-start, save them on exit) and **Reset to Defaults**.
+Theme, tray, logging, the **Notification Agent** (desktop notifications and their categories, only the ones the
+notebook supports, see [[D-Bus]]), the power assistant, the daemon (apply the settings on start, save them on exit)
+and **Reset to Defaults**.
 
 ## Help
 
