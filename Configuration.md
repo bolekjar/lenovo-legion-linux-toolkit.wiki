@@ -29,9 +29,11 @@ In the application under **Settings → Daemon**:
 
 ## Desktop notifications
 
-In the application under **Settings → Application → Desktop notifications**: the notification agent of your session
-shows a profile loaded by the automatic switching, a low wattage power adapter and a daemon which is not running, also
-when the application is not running. See [[D-Bus]].
+In the application under **Settings → Notification Agent**: the notification agent of your session shows, also when
+the application is not running, what the keys and the firmware change (power mode, keyboard lighting, camera, Fn lock,
+touchpad / Windows key, logo light, power adapter – off by default), a profile loaded by the automatic switching, a
+low wattage power adapter and a daemon which is not running. **Desktop notifications** turns the agent off, every
+category can be switched off. See [[D-Bus]].
 
 ## Files
 

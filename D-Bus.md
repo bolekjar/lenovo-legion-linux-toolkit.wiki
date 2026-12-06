@@ -133,7 +133,7 @@ asyncio.run(main())
 - **the daemon is not running** (stopped or failed); the notification stays until the daemon runs again, then
   "runs again" replaces it. A restart of the daemon is not reported.
 
-Switch it off in **Settings → Application → Desktop notifications** (per user: it writes the standard override
+Switch it off in **Settings → Notification Agent → Desktop notifications** (per user: it writes the standard override
 `~/.config/autostart/lenovo-legion-agent.desktop` with `Hidden=true`), the categories below the switch
 (`~/.config/LenovoLegion/notifications.conf`, read at every notification). Its log is
 `/opt/LenovoLegion/log/LenovoLegion-Agent.log`.
