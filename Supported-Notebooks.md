@@ -7,14 +7,14 @@
 | Legion Pro 7 16IAX10H | Gen 10, Intel | all features |
 | Legion Pro 7 16IRX9H | Gen 9, Intel | all features |
 | Legion Slim 5 16APH8 | Gen 8, AMD | power profiles with Custom, power limits, temperatures, battery, CPU frequencies, AMD P-State, 4-zone RGB keyboard, Flip to Start (no Intel undervolt / Intel P-State on AMD) |
+| Legion 5 15IAH7H | Gen 7, Intel, older firmware (BIOS J2CN) | power profiles with Custom, power limits (configurable TGP on top of the base TGP of the card), fan curve, fan full speed, temperatures and fan speeds, 4-zone RGB keyboard, charge limit, Fn lock, camera power (Intel undervolt is locked by its BIOS) |
 
 Other notebooks of **Gen 8 and newer** (Intel and AMD) have the same firmware interface and should work as well.
 
 ## Experimental
 
-| Notebook | Generation | Notes |
-|---|---|---|
-| Legion 5 15IAH7H | Gen 7, older firmware | power profiles with Custom, power limits, fan curve, fan full speed, temperatures and fan speeds, 4-zone keyboard (tested by a user) |
+Other notebooks of **Gen 7 with the older firmware** (LENOVO_CPU_METHOD / LENOVO_GPU_METHOD instead of the other
+mode): the same firmware interface as the tested Legion 5 15IAH7H, feedback is welcome.
 
 ## How the support is decided
 
