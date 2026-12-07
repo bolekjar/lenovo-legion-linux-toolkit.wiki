@@ -49,6 +49,7 @@ names of the `.proto` files in `LenovoLegion/LenovoLegion-PrepareBuild`).
 |---|---|---|
 | `DataTypes` | property `as` | the data types offered (`CPU_POWER`, `GPU_POWER`, `FAN_CURVE`, `CPU_FREQUENCY`, `OTHER`, …) |
 | `Get(type)` | method `s` → `s` | the current data as JSON |
+| `GetWith(type, request)` | method `ss` → `s` | the data with the request message of the type as JSON: `HW_MONITORING` `{"history":true}` (the history of the charts), `NVIDIA_NWML` `{"power_history":true}`, `RGB_CONTROLLER` `{"request_flags":4095}` (also the state of every LED; `Get` gives everything else) |
 | `Set(type, json)` | method `ss` | **only the fields to change**; the daemon checks them as a change in the GUI: values out of the range or not supported now are skipped, the other ones set, and the skipped ones are the error of the reply |
 | `Changed(type)` | signal `s` | the data of the type changed (any client, Fn+Q, the automatic switching, a profile) |
 
