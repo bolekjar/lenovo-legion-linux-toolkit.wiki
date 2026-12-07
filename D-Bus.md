@@ -137,7 +137,7 @@ asyncio.run(main())
 Switch it off in **Settings → Notification Agent → Desktop notifications** (per user: it writes the standard override
 `~/.config/autostart/lenovo-legion-agent.desktop` with `Hidden=true`), the categories below the switch
 (`~/.config/LenovoLegion/notifications.conf`, read at every notification). Its log is
-`/opt/LenovoLegion/log/LenovoLegion-Agent.log`.
+`~/.local/state/LenovoLegion/LenovoLegion-Agent.log`.
 
 ## Troubleshooting
 
