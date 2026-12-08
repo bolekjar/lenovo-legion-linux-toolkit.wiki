@@ -14,7 +14,7 @@ options legion_intel_msr allow_unverified=1
 |---|---|---|
 | `lenovo_legion allow_low_fan_curve` | 0 | fan curve points below the default curve of the firmware (down to level 1) – the fans may run slowly under load |
 | `legion_intel_msr allow_overvolt` | 0 | positive CPU voltage offsets up to +150 mV (without it undervolt only, down to −150 mV) |
-| `legion_intel_msr allow_unverified` | 0 | offer the voltage planes not verified on the CPU model (without it only the verified ones: Core Ultra 200HX core and cache) – at your own risk |
+| `legion_intel_msr allow_unverified` | 0 | offer the voltage planes not verified on the CPU model (without it only the verified ones: Core Ultra 200HX core, cache and integrated GPU) – at your own risk |
 
 > **Warning:** a lower fan curve or changed CPU voltage may overheat the notebook or make the system unstable.
 
