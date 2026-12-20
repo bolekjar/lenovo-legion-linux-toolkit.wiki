@@ -20,7 +20,7 @@ and Legion Space (Windows only).
 | Device | Battery conservation mode, rapid charge, USB charging when off, Fn lock, touchpad / Win key lock, Instant Boot, Flip to Start |
 | Power assistant | Effective values of the settings, conflicts with fixes, measured power, temperature and throttling |
 | Profiles | Save the whole configuration and load it later, restored by the daemon after a reboot, automatic switching by the power source and the running applications |
-| Desktop | Notifications of the desktop (also without the application), a D-Bus interface for widgets and scripts |
+| Desktop | Notifications of the desktop (also without the application), the keys of the firmware in the desktop, a D-Bus interface and a command line tool for widgets and scripts |
 
 ## Start here
 
@@ -28,7 +28,8 @@ and Legion Space (Windows only).
 2. [[Installation]] – Arch Linux (AUR), Ubuntu 26.04+ (.deb), Fedora 44+ (.rpm) or from source.
 3. [[Usage]] – the pages of the application.
 4. [[Troubleshooting]] – when something does not work.
-5. [[D-Bus]] – widgets, scripts and the notifications of the desktop.
+5. [[Notifications]] – the notifications of the desktop.
+6. [[D-Bus]] – widgets, scripts and the command line.
 
 ## Links
 

@@ -26,6 +26,11 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | Fan Curve | 10 points within the limits of the firmware, fan full speed |
 | Device | touchpad, Win key, Fn lock, camera, overdrive, logo and port lights, white keyboard backlight, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner) |
 
+**Keys of the firmware** work in the desktop also without the application: the camera switch (on-screen display of
+KDE / GNOME), Fn+R (refresh rate, `KEY_REFRESH_RATE_TOGGLE`), Fn+N and Fn+F9 (`KEY_PROG1` / `KEY_PROG2`, free for your
+own shortcuts), Fn+F4 (microphone mute) and Fn+F8 (airplane mode). Fn+Q switches the power mode, Fn+Space the keyboard
+lighting.
+
 Changes of several values are applied by **Apply** in the bar at the bottom, switches at once. **↺** in the title of
 a group sets its values back to the defaults (applied by Apply too); the tool tips say the default of every value.
 Power limits and the fan curve can be changed only in the **Custom** profile. Tabs with the Lenovo icon need the
@@ -112,6 +117,8 @@ The version, the license and the links; **Export Diagnostics** makes one archive
 /opt/LenovoLegion/lenovo-legion-cli get CPU_POWER cpu_ltp_limit.current_value
 /opt/LenovoLegion/lenovo-legion-cli set CPU_POWER cpu_ltp_limit.current_value=80 cpu_stp_limit.current_value=100
 /opt/LenovoLegion/lenovo-legion-cli set CPU_INTEL_MSR cpu.offset=-50000   # CPU voltage offset in uV
+/opt/LenovoLegion/lenovo-legion-cli set KEYBOARD_FOUR_ZONE presets.1.zone1_color=#ff8000   # a color #RRGGBB
+/opt/LenovoLegion/lenovo-legion-cli set RGB_CONTROLLER profile.current=2   # profile of the per-key RGB keyboard
 /opt/LenovoLegion/lenovo-legion-cli monitor                     # the events of the daemon, one line each
 ```
 

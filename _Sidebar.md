@@ -5,6 +5,7 @@
 - [[Installation]]
 - [[Usage]]
 - [[Power Assistant]]
+- [[Notifications]]
 - [[Configuration]]
 - [[D-Bus]]
 - [[Troubleshooting]]

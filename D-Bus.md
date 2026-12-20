@@ -123,6 +123,8 @@ asyncio.run(main())
 
 ## Notification agent
 
+The notification agent is a client of the signal `Event`, see [[Notifications]] for all it shows and its settings.
+
 `/opt/LenovoLegion/LenovoLegion-Agent` runs in the session of every user (XDG autostart
 `/etc/xdg/autostart/lenovo-legion-agent.desktop`, started at the login) and shows as notifications of the desktop,
 **also when the application is not running**:

@@ -49,6 +49,10 @@ voltage) and the CPU allows it. The page shows why the offsets are not available
 `tools/msr-undervolt-verify.py` and `tools/msr-undervolt-cache.py` of the repository on AC and open an issue with
 their output.
 
+## No desktop notifications
+
+See [Notifications](Notifications#troubleshooting).
+
 ## NVIDIA GPU values are missing
 
 The proprietary NVIDIA driver is needed (its `libnvidia-ml.so.1`: `nvidia-utils` on Arch, the driver packages of
@@ -84,7 +88,9 @@ it even, with less heat and noise.
 ## Energy Performance Preference is grayed out
 
 The governor `performance` keeps the EPP at `performance`, the kernel refuses other values. Choose the governor
-`powersave` on the CPU Control page to set the EPP.
+`powersave` on the CPU Control page to set the EPP. With different governors on the threads the page offers the
+preferences of all of them; a thread which does not offer the chosen one keeps its own (only a value no thread offers
+is refused).
 
 ## PCIe power saving is grayed out
 
@@ -104,7 +110,8 @@ A firmware bug (`0x87` instead of 87); only the reported value, the limit set in
 
 Open an [issue](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues) and attach the archive of
 **About → Export Diagnostics…**: the logs of the application and of the daemon, the settings and the profiles, the
-state of all settings, dmesg, the journal, the kernel modules, the PCI devices and the CPU frequencies. The serial
+state of all settings, the data the kernel module read from the firmware (tables of the fans, limits, lights), dmesg,
+the journal, the kernel modules, the PCI devices and the CPU frequencies. The serial
 numbers, the UUID, the host name and the user name are replaced by `***`.
 
 - Turn on debug logging first for more details (Settings → Daemon → Debug logging, then restart the daemon).
