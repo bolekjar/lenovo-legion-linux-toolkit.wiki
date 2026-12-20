@@ -16,7 +16,7 @@ and Legion Space (Windows only).
 | Fans | Custom fan curve within the limits of the firmware, fan full speed |
 | CPU | Threads on/off, SMT, governor, frequencies per thread, Intel / AMD P-State, uncore frequency, TCC offset, Intel undervolt |
 | GPU | NVIDIA monitoring and clock offsets, runtime power management, Intel iGPU frequency, GPU mode (hybrid, iGPU, dGPU) |
-| Keyboard | Per-key RGB effects, 4-zone keyboards with presets (Fn+Space) |
+| Keyboard | Per-key RGB effects, 4-zone keyboards with presets (Fn+Space), white keyboard backlight, logo and port lights |
 | Device | Battery conservation mode, rapid charge, USB charging when off, Fn lock, touchpad / Win key lock, Instant Boot, Flip to Start |
 | Power assistant | Effective values of the settings, conflicts with fixes, measured power, temperature and throttling |
 | Profiles | Save the whole configuration and load it later, restored by the daemon after a reboot, automatic switching by the power source and the running applications |
@@ -25,13 +25,13 @@ and Legion Space (Windows only).
 ## Start here
 
 1. [[Supported Notebooks]] – is your notebook supported?
-2. [[Installation]] – Arch Linux (AUR) or from source.
+2. [[Installation]] – Arch Linux (AUR), Ubuntu 26.04+ (.deb), Fedora 44+ (.rpm) or from source.
 3. [[Usage]] – the pages of the application.
 4. [[Troubleshooting]] – when something does not work.
 5. [[D-Bus]] – widgets, scripts and the notifications of the desktop.
 
 ## Links
 
-- [Releases](https://github.com/bolekjar/lenovo-legion-linux-toolkit/releases)
+- [Releases](https://github.com/bolekjar/lenovo-legion-linux-toolkit/releases) – also the Ubuntu (.deb) and Fedora (.rpm) packages
 - [Issues](https://github.com/bolekjar/lenovo-legion-linux-toolkit/issues)
 - [AUR package](https://aur.archlinux.org/packages/lenovo-legion-linux-toolkit-release)

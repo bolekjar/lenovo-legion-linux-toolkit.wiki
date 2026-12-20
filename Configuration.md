@@ -46,8 +46,8 @@ category can be switched off. See [[D-Bus]].
 | `/opt/LenovoLegion/modules` | daemon modules (`.so`) |
 | `/usr/share/dbus-1/system.d/io.github.bolekjar.LenovoLegion.conf` | policy of the D-Bus interface of the daemon |
 | `/etc/xdg/autostart/lenovo-legion-agent.desktop` | start of the notification agent at the login |
+| `~/.config/autostart/lenovo-legion-agent.desktop` | `Hidden=true`: the agent switched off for this user |
 
 Up to 2.21 every version kept the settings and the logs in its own directory
 (`/opt/lenovo-legion-linux-toolkit-<version>/data`, `log`): the first start of 2.22.0 takes the newest settings over,
 the directories of the old versions can be removed then.
-| `~/.config/autostart/lenovo-legion-agent.desktop` | `Hidden=true`: the agent switched off for this user |

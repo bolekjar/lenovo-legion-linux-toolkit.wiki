@@ -10,6 +10,16 @@ journalctl -u lenovo-legion-daemon.service -b
 groups          # must contain "legion", log in again after the installation
 ```
 
+The installation adds the installing user to the group `legion` (`sudo`, or the user of the graphical session when a
+software center installed the package). Another user: `sudo /opt/LenovoLegion/lenovo-legion-setup.sh <user>`, then log
+in again.
+
+## "Restart needed" in the status bar
+
+The application, the daemon or a kernel module run in different releases: an update was installed, but the system was
+not restarted (the kernel modules and the daemon are loaded at the boot). Restart the system; Help → System check
+(Versions) shows what runs in which release.
+
 ## Lenovo features are grayed out ("Requires the Lenovo Legion kernel driver")
 
 ```bash
@@ -20,7 +30,7 @@ dkms status
 
 - Not loaded on your model: the model is not in the DMI table, see [[Supported Notebooks]].
 - Not built: kernel 6.12+ and the headers of the running kernel are needed.
-- Secure Boot: sign the DKMS modules or disable Secure Boot.
+- Secure Boot: the DKMS modules must be signed by an enrolled key, see [Secure Boot](Installation#secure-boot).
 - `ideapad_laptop` or `lenovo_wmi_*` loaded: the blacklist is missing, reboot after the installation.
 
 ## Voltage offsets are not available
@@ -41,8 +51,9 @@ their output.
 
 ## NVIDIA GPU values are missing
 
-The proprietary NVIDIA driver with NVML (`nvidia-utils`) is needed. A suspended GPU (hybrid mode, idle) is not
-queried, its values appear when it wakes up.
+The proprietary NVIDIA driver is needed (its `libnvidia-ml.so.1`: `nvidia-utils` on Arch, the driver packages of
+Ubuntu, RPM Fusion on Fedora), CUDA is not. Without the driver the NVIDIA module is not loaded (an error in the log of
+the daemon), the rest works. A suspended GPU (hybrid mode, idle) is not queried, its values appear when it wakes up.
 
 ## The GPU stays at a low power after the battery
 
@@ -78,6 +89,12 @@ The governor `performance` keeps the EPP at `performance`, the kernel refuses ot
 ## PCIe power saving is grayed out
 
 The BIOS keeps the control of ASPM (ACPI FADT), the kernel does not allow to change the policy. Nothing to fix.
+
+## Flip to Start: ACPI error in `dmesg` (e.g. Legion Slim 5 16APH8, BIOS M3CN)
+
+`ACPI BIOS Error (bug): Could not resolve symbol [\_SB.GZFD.WMAE.FEA0]` appears when Flip to Start is set: a typo in
+the firmware (`FEA0` instead of `FEA1`) fails the method after the value is set. The kernel module reads the value
+back, so the setting works; the message can be ignored.
 
 ## GPU temperature limit shows 135 °C (older firmware, e.g. Legion 5 15IAH7H)
 

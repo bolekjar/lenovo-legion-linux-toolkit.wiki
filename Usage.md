@@ -8,7 +8,8 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 ![Home](https://raw.githubusercontent.com/bolekjar/lenovo-legion-linux-toolkit/main/docs/screenshots/home.png)
 
 - **HW monitoring** at the top: temperatures, frequencies, power, utilization and fans. The check box in the title of
-  the CPU / GPU group opens a details window. **Time window** 1 min (live), 10 or 30 min: the daemon keeps the history
+  the CPU / GPU group opens a details window (the frequency of every thread with the temperature of its core on
+  Intel, the clocks, load, memory, power and PCIe of the NVIDIA GPU). **Time window** 1 min (live), 10 or 30 min: the daemon keeps the history
   of the charts, so they are full when the application opens.
 - **Power profiles** on the left (also Fn+Q), **Saved profiles** below them.
 - **Power assistant** bar under the tabs, see [[Power Assistant]].
@@ -23,7 +24,7 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | System | PCIe power saving (ASPM), when the BIOS allows it |
 | Power | CPU and GPU power and temperature limits of the profile |
 | Fan Curve | 10 points within the limits of the firmware, fan full speed |
-| Device | touchpad, Win key, Fn lock, camera, overdrive, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner) |
+| Device | touchpad, Win key, Fn lock, camera, overdrive, logo and port lights, white keyboard backlight, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner) |
 
 Changes of several values are applied by **Apply** in the bar at the bottom, switches at once. **↺** in the title of
 a group sets its values back to the defaults (applied by Apply too); the tool tips say the default of every value.
@@ -36,7 +37,9 @@ Lenovo kernel module.
 
 Click a key or a light bar to select its LED (Ctrl+click adds, drag selects a rectangle), choose an effect and colors
 and press **Add Effect**. 4-zone keyboards have presets Off and 1 – 4 (also Fn+Space) with an effect, speed,
-brightness and the colors of the zones.
+brightness and the colors of the zones. The keys of the per-key keyboard come from the keyboard itself (ANSI, ISO,
+JIS), drawn on a picture of a Legion notebook with its light bars and logo. A white keyboard backlight (Off / Low /
+High, also Fn+Space) is on the Device tab.
 
 ## Profiles
 
@@ -83,9 +86,20 @@ Theme, tray, logging, the **Notification Agent** (desktop notifications and thei
 notebook supports, see [[D-Bus]]), the power assistant, the daemon (apply the settings on start, save them on exit)
 and **Reset to Defaults**.
 
+## Information
+
+The model, the processor with its caches, the graphics, the system, the BIOS and the board. Every value can be copied,
+**Copy All** copies everything as text (e.g. for a bug report).
+
 ## Help
 
-A system check of the daemon, the kernel modules, NVML and the RGB keyboard with hints how to fix a missing part.
+A system check of the daemon, the kernel modules, NVML and the RGB keyboard with hints how to fix a missing part, the
+versions of the application, the daemon and the kernel modules, and help texts of the pages.
+
+## About
+
+The version, the license and the links; **Export Diagnostics** makes one archive for a bug report (see
+[[Troubleshooting]]). The toolkit is free, a voluntary donation by PayPal supports it.
 
 ## Command line
 
