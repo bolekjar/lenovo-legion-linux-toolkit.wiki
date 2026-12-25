@@ -29,7 +29,8 @@ color of the worst one. A click opens the panel.
 Examples: a short term limit below the long term limit, turbo / boost off in a high power mode, a low wattage power
 adapter, settings which waste the battery (ASPM off, the discrete GPU never powered down, the dGPU only mode), the
 energy preference against the mode, a fan curve below the firmware minimum or too low for the limits, the CPU
-throttling below its power limit.
+throttling below its power limit, a problem of the system configuration for the discrete GPU (GPU Configuration of
+the Device page: another GPU manager, a blacklisted driver, the Vulkan driver of NVIDIA switched off, …).
 
 ## Measured values
 

@@ -15,7 +15,7 @@ and Legion Space (Windows only).
 | Power | Power profiles Quiet, Balanced, Performance, Extreme and Custom (also Fn+Q), CPU and GPU power limits, `platform_profile` |
 | Fans | Custom fan curve within the limits of the firmware, fan full speed |
 | CPU | Threads on/off, SMT, governor, frequencies per thread, Intel / AMD P-State, uncore frequency, TCC offset, Intel undervolt |
-| GPU | NVIDIA monitoring and clock offsets, runtime power management, Intel iGPU frequency, GPU mode (hybrid, iGPU, dGPU) |
+| GPU | NVIDIA monitoring and clock offsets, the processes which hold the discrete GPU, runtime power management, Intel / AMD iGPU frequency, GPU mode (hybrid, Auto, iGPU with the discrete GPU removed from the system, dGPU), checks of the system configuration for the discrete GPU with fixes |
 | Keyboard | Per-key RGB effects, 4-zone keyboards with presets (Fn+Space), white keyboard backlight, logo and port lights |
 | Device | Battery conservation mode, rapid charge, USB charging when off, Fn lock, touchpad / Win key lock, Instant Boot, Flip to Start |
 | Power assistant | Effective values of the settings, conflicts with fixes, measured power, temperature and throttling |

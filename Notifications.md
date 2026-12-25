@@ -10,6 +10,7 @@ application is not running**. It runs in the session of every user: XDG autostar
 | Category | When | Default |
 |---|---|---|
 | Power mode | Fn+Q or the firmware changed the power mode | on |
+| Power mode set by another program | not the application or Fn+Q (e.g. the power profiles of the desktop at the login); its button sets the previous mode again, the daemon does not change it back | on |
 | Keyboard | the keyboard lighting changed by Fn+Space or the backlight keys | on |
 | Camera | the camera switch | on |
 | Fn lock | Fn+Esc | on |
@@ -61,5 +62,5 @@ busctl --user status org.freedesktop.Notifications   # the notification server o
 - The log says *waits for the notification server*: the desktop has no notification server running.
 - A category missing: it is switched off in Settings, or the notebook does not report that change.
 
-The events come from the D-Bus signal `Event` of the daemon, see [[D-Bus]]; your own widgets and scripts can listen to
+The events come from the D-Bus signals `Event` and `EventAction` (with a button) of the daemon, see [[D-Bus]]; your own widgets and scripts can listen to
 it too.

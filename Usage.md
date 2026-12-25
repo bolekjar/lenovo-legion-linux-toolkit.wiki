@@ -9,7 +9,7 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 
 - **HW monitoring** at the top: temperatures, frequencies, power, utilization and fans. The check box in the title of
   the CPU / GPU group opens a details window (the frequency of every thread with the temperature of its core on
-  Intel, the clocks, load, memory, power and PCIe of the NVIDIA GPU). **Time window** 1 min (live), 10 or 30 min: the daemon keeps the history
+  Intel, the clocks, load, memory, power and PCIe of the NVIDIA GPU and the processes which hold it, with their video memory). **Time window** 1 min (live), 10 or 30 min: the daemon keeps the history
   of the charts, so they are full when the application opens.
 - **Power profiles** on the left (also Fn+Q), **Saved profiles** below them.
 - **Power assistant** bar under the tabs, see [[Power Assistant]].
@@ -20,11 +20,11 @@ user of the group `legion` and talks only to the daemon, which keeps the setting
 | CPU Control | SMT, threads on/off, governor; P- and E-cores separately on hybrid Intel CPUs |
 | CPU Freq Control | minimum and maximum frequency of every thread, presets (Full range, Base frequency, Up to X GHz, Fixed X GHz) |
 | CPU Power | Intel / AMD P-State (mode, turbo / boost, energy preference), uncore frequency, TCC offset, CPU voltage offsets |
-| GPU | NVIDIA clock offsets, integrated GPU frequency (Intel, AMD), power management of the discrete GPU |
+| GPU | NVIDIA clock offsets, integrated GPU frequency (Intel, AMD), power management of the discrete GPU (grayed in the GPU modes iGPU and Auto: the daemon keeps the GPU powered) |
 | System | PCIe power saving (ASPM), when the BIOS allows it |
 | Power | CPU and GPU power and temperature limits of the profile |
 | Fan Curve | 10 points within the limits of the firmware, fan full speed |
-| Device | touchpad, Win key, Fn lock, camera, overdrive, logo and port lights, white keyboard backlight, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner) |
+| Device | touchpad, Win key, Fn lock, camera, overdrive, logo and port lights, white keyboard backlight, battery, Instant Boot, Flip to Start, GPU mode (dGPU only after a restart, offered by a banner; in iGPU the programs which still hold the discrete GPU, a request to log in again when it came back to a running session), GPU Configuration (checks of the system for the discrete GPU with fixes) |
 
 **Keys of the firmware** work in the desktop also without the application: the camera switch (on-screen display of
 KDE / GNOME), Fn+R (refresh rate, `KEY_REFRESH_RATE_TOGGLE`), Fn+N and Fn+F9 (`KEY_PROG1` / `KEY_PROG2`, free for your
@@ -35,6 +35,18 @@ Changes of several values are applied by **Apply** in the bar at the bottom, swi
 a group sets its values back to the defaults (applied by Apply too); the tool tips say the default of every value.
 Power limits and the fan curve can be changed only in the **Custom** profile. Tabs with the Lenovo icon need the
 Lenovo kernel module.
+
+**GPU modes iGPU and Auto.** In iGPU (and in Auto on the battery) the daemon stops the NVIDIA services, closes NVML and
+removes the discrete GPU from the system as soon as no program holds it (it never closes a program; at the boot before
+the graphical session starts). Until then it keeps the GPU powered: the firmware ejects a powered down GPU, which the
+NVIDIA driver with `nvidia_drm` never finishes. Default or Auto on the charger brings the GPU back at once; the session
+and Steam use it after the next login.
+
+**GPU Configuration** (Device) checks the system for the discrete GPU: another GPU manager (supergfxd and its
+leftovers), blacklists and udev rules which remove the GPU, the Vulkan driver and the EGL vendor of NVIDIA, DRM
+modeset, the power management of the driver and of the PCI device, Dynamic Boost, global GPU variables, an NVIDIA
+driver hung in its unload. **Fix** lists every step and applies them after confirmation. Do not use `supergfxctl` on a
+Legion: it does not know the firmware of the notebook.
 
 ## Keyboard
 
@@ -111,7 +123,7 @@ The version, the license and the links; **Export Diagnostics** makes one archive
 ```bash
 /opt/LenovoLegion/lenovo-legion-cli status                      # power profile, active profile, power source
 /opt/LenovoLegion/lenovo-legion-cli power-profile set quiet     # quiet, balanced, performance, extreme, custom
-/opt/LenovoLegion/lenovo-legion-cli profile load Gaming         # profile list / active / load / save
+/opt/LenovoLegion/lenovo-legion-cli profile load Gaming         # profile list / active / load / save / delete
 /opt/LenovoLegion/lenovo-legion-cli types                       # the data types (CPU_POWER, GPU_POWER, FAN_CURVE, …)
 /opt/LenovoLegion/lenovo-legion-cli get CPU_POWER               # all as JSON
 /opt/LenovoLegion/lenovo-legion-cli get CPU_POWER cpu_ltp_limit.current_value

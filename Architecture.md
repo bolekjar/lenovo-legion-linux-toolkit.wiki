@@ -10,7 +10,7 @@
             │ /run/lenovo-legion/       │ io.github.bolekjar.LenovoLegion
  ┌──────────▼───────────────────────────▼──────────┐
  │ LenovoLegion-Daemon (root, systemd)             │
- │ framework + modules/*.so (27 modules)           │
+ │ framework + modules/*.so (28 modules)           │
  └──────────┬──────────────────────────────────────┘
             │ sysfs, hwmon, powercap, NVML, HID
  ┌──────────▼──────────────────────────────────────┐

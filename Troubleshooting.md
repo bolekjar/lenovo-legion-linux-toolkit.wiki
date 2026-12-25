@@ -67,6 +67,31 @@ The daemon restarts `nvidia-powerd` 3 s after the charger is connected and after
 unit allows only 5 starts per boot, the daemon resets the counter; a disabled `nvidia-powerd` is not started).
 `nvidia-powerd` resets the maximal CPU frequency when it starts, the daemon sets its own maximum again.
 
+## The discrete GPU stays in the system in the GPU mode iGPU
+
+The daemon removes it only when no program holds it, the Device page lists them. A compositor opens every GPU: keep it
+on the integrated one (Hyprland `env = AQ_DRM_DEVICES,<card>` in `hyprland.conf`, KWin `KWIN_DRM_DEVICES=<card>`,
+wlroots `WLR_DRM_DEVICES=<card>`; the card of the iGPU: `ls -l /dev/dri/by-path/`). A monitoring tool calling
+`nvidia-smi` keeps it awake too. At the next boot the daemon removes it before the graphical session starts.
+
+## A game shows a white window after iGPU → Default
+
+The discrete GPU came back to a running session: Xwayland, the compositor and Steam use only the GPUs they found at
+their start. Log out and in again and restart Steam (the Device page asks for it).
+
+## GPU Configuration: "The NVIDIA driver hangs in its unload"
+
+A bug of the NVIDIA driver (620): it deadlocks when the firmware notifies it (NVPCF: the power mode, the GPU limits)
+while it is unloaded; the ACPI notifications of the firmware may wait too (charger, keys). Restart the system, it may
+need a long press of the power button. The daemon does not try again until then.
+
+## The power mode changes at the login
+
+Another program set it, usually the power profiles of the desktop through power-profiles-daemon (e.g. the Omarchy shell
+sets its profile of the power source at every login and at a change of the charger). The daemon does not change it
+back: who set it can not be known. The notification *Power mode changed by another program* offers the previous mode;
+change the setting of that program to keep yours.
+
 ## E-cores are limited to their base frequency
 
 A kernel bug before commit `a636989f93b4` ("cpufreq: intel_pstate: Refresh cpuinfo.max_freq when a CPU goes online"):
